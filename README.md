@@ -1,4 +1,4 @@
-# LinkUp — Facebook-style Social Media App
+# LinkUp — Social Media App (Like FaceBook )
 
 Full-stack social network: **Spring Boot 3.5 (Java) + PostgreSQL + Angular 20**.
 
