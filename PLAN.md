@@ -28,12 +28,18 @@ frontend/  Angular 20 standalone, SCSS, single-file components (inline template/
 
 ## Task checklist
 - [x] Env check, portable Maven download, local Postgres on 5433
-- [ ] Backend: pom + config + security + entities + repos + DTOs + services + controllers + seeder
-- [ ] Backend compiles (`mvn -q compile`) and starts against Postgres 5433
-- [ ] Frontend: scaffold configs + core services + pages + components, Facebook-like UI
-- [ ] `npm install` + `ng build` pass
-- [ ] End-to-end run: register → post → like/comment/share → friend → chat
-- [ ] README + start scripts (start-all.ps1), git init + first commit
+- [x] Backend: pom + config + security + entities + repos + DTOs + services + controllers + seeder
+- [x] Backend compiles and starts against Postgres 5433
+- [x] Frontend: scaffold configs + core services + pages + components, Facebook-like UI
+- [x] `npm install` + `ng build` pass (production build green)
+- [x] End-to-end: 18/18 API tests passed (.tools/e2e-test.ps1); realtime WS chat verified (.tools/ws-test.mjs)
+- [x] README + start scripts, git init + commits
+
+## Network workaround (important)
+This machine's network resets long HTTPS transfers → Maven's downloader fails with fake
+PKIX/descriptor errors. Fixed via `.tools/fix-maven-deps.ps1` (runs Maven, parses missing
+artifacts, fetches them with `curl --ssl-no-revoke -C -` incl. parent-pom chains). All deps
+are now cached — run Maven with `-o` (offline) to avoid the issue entirely.
 
 ## Conventions
 - DTOs = Java records nested in `dto/Dtos.java`; mapping in services
