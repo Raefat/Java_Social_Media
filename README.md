@@ -5,6 +5,11 @@ Full-stack social network: **Spring Boot 3.5 (Java) + PostgreSQL + Angular 20**.
 Features: JWT auth, posting (text + images), news feed, likes, comments, sharing,
 friend requests, real-time chat (WebSocket/STOMP), profiles with avatars, user search.
 
+![screen1](screen_1.png)
+![screen2](screen_2.png)
+![screen3](screen_3.png)
+
+
 ## Run it (Windows)
 
 Open two terminals in the project root:
